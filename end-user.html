@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMS | Device Equipment Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="end-user.css">
+    <!-- Cropper.js for image cropping -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen overflow-hidden flex flex-col">
+
+    <!-- Public Interface -->
+    <div id="public-interface" class="flex flex-col h-full">
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center shadow-sm z-20">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-indigo-200 shadow-lg">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-800 tracking-tight">DEMS</span>
+            </div>
+            <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+                <a href="#" onclick="showSection('home'); return false;" class="hover:text-indigo-600 transition-colors">Home</a>
+                <a href="#" onclick="showSection('about'); return false;" class="hover:text-indigo-600 transition-colors">About</a>
+                <a href="#" onclick="showSection('features'); return false;" class="hover:text-indigo-600 transition-colors">Features</a>
+                <a href="#" onclick="showSection('contact'); return false;" class="hover:text-indigo-600 transition-colors">Contact</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <!-- Notification Icon -->
+                <button onclick="showToast('Notifications coming soon!')" class="relative p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all" aria-label="Notifications">
+                    <i class="fa-solid fa-bell text-lg"></i>
+                    <span id="notification-badge-public" class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border-2 border-white hidden">3</span>
+                </button>
+                <button onclick="openModal('login-modal')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-full text-sm font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                    Sign In
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto relative">
+            
+            <!-- HOME SECTION -->
+            <section id="section-home" class="public-section min-h-full flex flex-col md:flex-row items-center justify-center p-6 md:p-12 gap-12 fade-in">
+                <div class="md:w-1/2 space-y-6">
+                    <div class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold tracking-wide uppercase">
+                        Device Equipment Management System
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight text-slate-900">
+                        Manage Assets.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Track Everything.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-lg">
+                        DEMS is a comprehensive platform for educational institutions to manage devices, equipment, and resources efficiently. Streamline borrowing, track assets in real-time, and ensure accountability across your organization.
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <button onclick="openModal('login-modal')" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-lg hover:shadow-indigo-500/30">
+                            Get Started
+                        </button>
+                        <button onclick="showSection('about'); return false;" class="bg-white text-slate-700 border border-slate-300 px-8 py-3 rounded-lg font-semibold hover:bg-slate-50 transition-all">
+                            Learn More
+                        </button>
+                    </div>
+                    <div class="flex gap-8 pt-6 text-sm text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-green-500"></i>
+                            <span>Real-time Tracking</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-green-500"></i>
+                            <span>Easy Borrowing</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-check-circle text-green-500"></i>
+                            <span>Secure & Reliable</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-3xl transform rotate-3 opacity-20 blur-2xl"></div>
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Students collaborating with technology" class="relative rounded-2xl shadow-2xl border border-white/50 w-full object-cover h-[400px]">
+                    
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="bg-green-100 p-3 rounded-full text-green-600">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Available Items</p>
+                            <p class="text-xl font-bold text-slate-800" id="available-count">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT SECTION -->
+            <section id="section-about" class="public-section hidden min-h-full p-6 md:p-12 max-w-6xl mx-auto fade-in">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-slate-900">About DEMS</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                        Device Equipment Management System (DEMS) is designed to revolutionize how educational institutions manage their technological resources and equipment inventory.
+                    </p>
+                </div>
+
+                <!-- Mission & Vision -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mb-4 text-2xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">Our Mission</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            To provide educational institutions with a seamless, efficient, and transparent system for managing devices and equipment. We aim to eliminate resource wastage, reduce administrative burden, and ensure that students and faculty have access to the tools they need when they need them.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-4 text-2xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">Our Vision</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            To become the leading asset management solution for educational institutions worldwide, creating an ecosystem where technology resources are optimally utilized, properly maintained, and easily accessible to enhance the learning experience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <h3 class="text-3xl font-bold mb-8 text-center text-slate-900">How DEMS Works</h3>
+                <div class="grid md:grid-cols-4 gap-6 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                            1
+                        </div>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Browse Inventory</h4>
+                        <p class="text-slate-500 text-sm">Explore available devices, equipment, and resources through our intuitive catalog system.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                            2
+                        </div>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Request Items</h4>
+                        <p class="text-slate-500 text-sm">Submit borrowing requests with specified dates, quantities, and purposes.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                            3
+                        </div>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Track Usage</h4>
+                        <p class="text-slate-500 text-sm">Monitor borrowed items, receive due date reminders, and manage renewals.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 text-center hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                            4
+                        </div>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Return & Report</h4>
+                        <p class="text-slate-500 text-sm">Check items back in with condition reports and photo documentation.</p>
+                    </div>
+                </div>
+
+                <!-- Key Benefits -->
+                <h3 class="text-3xl font-bold mb-8 text-center text-slate-900">Why Choose DEMS?</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-indigo-50 to-white p-6 rounded-xl border border-indigo-100">
+                        <i class="fa-solid fa-chart-line text-3xl text-indigo-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Increased Efficiency</h4>
+                        <p class="text-slate-600 text-sm">Reduce administrative workload by 70% with automated tracking, reminders, and reporting systems.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-white p-6 rounded-xl border border-purple-100">
+                        <i class="fa-solid fa-shield-halved text-3xl text-purple-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Accountability</h4>
+                        <p class="text-slate-600 text-sm">Maintain complete audit trails with user verification, timestamps, and condition documentation.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl border border-blue-100">
+                        <i class="fa-solid fa-clock text-3xl text-blue-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">24/7 Accessibility</h4>
+                        <p class="text-slate-600 text-sm">Access the system anytime, anywhere. Browse inventory and manage requests on any device.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-white p-6 rounded-xl border border-amber-100">
+                        <i class="fa-solid fa-bell text-3xl text-amber-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Smart Notifications</h4>
+                        <p class="text-slate-600 text-sm">Automated alerts for due dates, overdue items, maintenance schedules, and availability updates.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-rose-50 to-white p-6 rounded-xl border border-rose-100">
+                        <i class="fa-solid fa-file-invoice text-3xl text-rose-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Detailed Reporting</h4>
+                        <p class="text-slate-600 text-sm">Generate comprehensive reports on usage patterns, popular items, and resource utilization.</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-emerald-50 to-white p-6 rounded-xl border border-emerald-100">
+                        <i class="fa-solid fa-users text-3xl text-emerald-600 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-2 text-slate-800">Multi-Role Support</h4>
+                        <p class="text-slate-600 text-sm">Tailored experiences for students, teachers, staff, and administrators with appropriate permissions.</p>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="mt-12 bg-indigo-600 rounded-2xl p-8 text-white text-center">
+                    <h3 class="text-2xl font-bold mb-8">Trusted by Educational Institutions</h3>
+                    <div class="grid md:grid-cols-4 gap-8">
+                        <div>
+                            <div class="text-4xl font-bold mb-2">50+</div>
+                            <div class="text-indigo-200">Institutions</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold mb-2">10,000+</div>
+                            <div class="text-indigo-200">Active Users</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold mb-2">50,000+</div>
+                            <div class="text-indigo-200">Items Managed</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold mb-2">99.9%</div>
+                            <div class="text-indigo-200">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURES SECTION -->
+            <section id="section-features" class="public-section hidden min-h-full p-6 md:p-12 max-w-6xl mx-auto fade-in">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-slate-900">Platform Features</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                        Discover the comprehensive tools and capabilities that make DEMS the preferred choice for educational resource management.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                            <i class="fa-solid fa-magnifying-glass text-6xl text-white/80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-slate-800">Advanced Search & Filter</h3>
+                            <p class="text-slate-600 text-sm mb-4">Find exactly what you need with powerful search capabilities, category filters, and availability indicators.</p>
+                            <ul class="text-sm text-slate-500 space-y-1">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Keyword search</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Category browsing</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Availability status</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+                            <i class="fa-solid fa-calendar-check text-6xl text-white/80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-slate-800">Smart Scheduling</h3>
+                            <p class="text-slate-600 text-sm mb-4">Plan ahead with flexible borrowing periods, automatic due date calculations, and renewal options.</p>
+                            <ul class="text-sm text-slate-500 space-y-1">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Custom date ranges</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Automatic reminders</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Easy renewals</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                            <i class="fa-solid fa-qrcode text-6xl text-white/80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-slate-800">QR Code Integration</h3>
+                            <p class="text-slate-600 text-sm mb-4">Quick check-in/check-out using QR codes for fast and accurate equipment tracking.</p>
+                            <ul class="text-sm text-slate-500 space-y-1">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Instant scanning</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Mobile compatible</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Error reduction</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-camera text-6xl text-white/80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-slate-800">Photo Documentation</h3>
+                            <p class="text-slate-600 text-sm mb-4">Capture equipment condition with photos during check-out and return to ensure accountability.</p>
+                            <ul class="text-sm text-slate-500 space-y-1">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Condition logging</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Damage tracking</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Visual history</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-bell text-6xl text-white/80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-slate-800">Notification System</h3>
+                            <p class="text-slate-600 text-sm mb-4">Stay informed with real-time alerts for due dates, approvals, and system updates.</p>
+                            <ul class="text-sm text-slate-500 space-y-1">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Email alerts</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>In-app notifications</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>SMS options</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gradient-to-br from-rose-500 to-rose-600 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-pie text-6xl text-white/80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-slate-800">Analytics Dashboard</h3>
+                            <p class="text-slate-600 text-sm mb-4">Gain insights with comprehensive reports on usage trends, popular items, and user behavior.</p>
+                            <ul class="text-sm text-slate-500 space-y-1">
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Usage statistics</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Trend analysis</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Export reports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration Section -->
+                <div class="mt-12 bg-slate-900 rounded-2xl p-8 text-white">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="md:w-1/2">
+                            <h3 class="text-2xl font-bold mb-4">Seamless Integrations</h3>
+                            <p class="text-slate-300 mb-6">DEMS integrates with your existing systems including student information systems, Active Directory, and popular learning management platforms.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm">Google Workspace</span>
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm">Microsoft 365</span>
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm">Canvas</span>
+                                <span class="px-4 py-2 bg-white/10 rounded-full text-sm">Blackboard</span>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 flex justify-center">
+                            <i class="fa-solid fa-plug text-8xl text-indigo-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="section-contact" class="public-section hidden min-h-full p-6 md:p-12 max-w-6xl mx-auto fade-in">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 text-slate-900">Contact Us</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                        Have questions or need support? Our team is here to help you get the most out of DEMS.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Information -->
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+                            <div class="bg-indigo-600 p-6 text-white">
+                                <h3 class="text-xl font-bold mb-2">Get in Touch</h3>
+                                <p class="opacity-90">We're here to help you with your equipment management needs.</p>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg hover:bg-indigo-50 transition-colors">
+                                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xl">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-slate-800">Main Office</p>
+                                        <p class="text-sm text-slate-500">123 Education Drive, Tech Campus, Building A</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg hover:bg-indigo-50 transition-colors">
+                                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xl">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-slate-800">Email Support</p>
+                                        <p class="text-sm text-slate-500">support@dems.edu</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg hover:bg-indigo-50 transition-colors">
+                                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xl">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-slate-800">Phone Support</p>
+                                        <p class="text-sm text-slate-500">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-lg hover:bg-indigo-50 transition-colors">
+                                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xl">
+                                        <i class="fa-solid fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-slate-800">Support Hours</p>
+                                        <p class="text-sm text-slate-500">Mon-Fri: 8:00 AM - 6:00 PM EST</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-bold text-slate-800 mb-4">Follow Us</h4>
+                            <div class="flex gap-4">
+                                <a href="#" class="w-12 h-12 bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 rounded-full flex items-center justify-center text-xl transition-colors">
+                                    <i class="fa-brands fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 rounded-full flex items-center justify-center text-xl transition-colors">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 rounded-full flex items-center justify-center text-xl transition-colors">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-600 rounded-full flex items-center justify-center text-xl transition-colors">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
+                        <h3 class="text-2xl font-bold mb-6 text-slate-800">Send us a Message</h3>
+                        <form class="space-y-4" onsubmit="event.preventDefault(); showToast('Message sent successfully!');">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">First Name</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                                <input type="email" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="john@school.edu">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Subject</label>
+                                <select class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white">
+                                    <option>General Inquiry</option>
+                                    <option>Technical Support</option>
+                                    <option>Feature Request</option>
+                                    <option>Demo Request</option>
+                                    <option>Partnership</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-semibold transition-all shadow-lg shadow-indigo-200">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="mt-12">
+                    <h3 class="text-2xl font-bold mb-8 text-center text-slate-800">Frequently Asked Questions</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-bold text-slate-800 mb-2">How do I reset my password?</h4>
+                            <p class="text-slate-600 text-sm">Click on "Forgot password" on the login page and follow the instructions sent to your email. If you don't receive an email, check your spam folder or contact support.</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-bold text-slate-800 mb-2">Can I borrow multiple items at once?</h4>
+                            <p class="text-slate-600 text-sm">Yes! You can add multiple items to your cart and submit a single borrowing request. Each item will be tracked individually.</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-bold text-slate-800 mb-2">What happens if I return an item late?</h4>
+                            <p class="text-slate-600 text-sm">Late returns may result in temporary borrowing restrictions. You'll receive reminder notifications before the due date to help avoid late returns.</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                            <h4 class="font-bold text-slate-800 mb-2">How do I report damaged equipment?</h4>
+                            <p class="text-slate-600 text-sm">During the return process, you can upload photos and describe the condition. For urgent issues, contact support immediately.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-slate-900 text-slate-400 py-12 px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-4 gap-8 mb-8">
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <i class="fa-solid fa-laptop-code text-white text-xl"></i>
+                                <span class="text-white font-bold text-lg">DEMS</span>
+                            </div>
+                            <p class="text-sm mb-4">Device Equipment Management System - Streamlining educational resource management.</p>
+                            <div class="flex gap-4">
+                                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><a href="#" onclick="showSection('home'); return false;" class="hover:text-white transition-colors">Home</a></li>
+                                <li><a href="#" onclick="showSection('about'); return false;" class="hover:text-white transition-colors">About</a></li>
+                                <li><a href="#" onclick="showSection('features'); return false;" class="hover:text-white transition-colors">Features</a></li>
+                                <li><a href="#" onclick="showSection('contact'); return false;" class="hover:text-white transition-colors">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-4">Resources</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><a href="#" class="hover:text-white transition-colors">User Guide</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">API Documentation</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">System Status</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold mb-4">Newsletter</h4>
+                            <p class="text-sm mb-4">Subscribe for updates and tips.</p>
+                            <div class="flex gap-2">
+                                <input type="email" placeholder="Your email" class="flex-1 px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm focus:outline-none focus:border-indigo-500">
+                                <button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm transition-colors">Subscribe</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                        <div>
+                            &copy; 2024 DEMS. All rights reserved.
+                        </div>
+                        <div class="flex gap-6">
+                            <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                            <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                            <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- User Dashboard (Post Login) -->
+    <div id="user-dashboard" class="hidden h-full flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-slate-200 flex-col hidden md:flex">
+            <div class="p-6 border-b border-slate-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold overflow-hidden" id="user-avatar">
+                            <img id="user-avatar-img" src="" alt="" class="w-full h-full object-cover hidden">
+                            <span id="user-avatar-text">JD</span>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-slate-800" id="user-name">John Doe</p>
+                        <p class="text-xs text-slate-500" id="user-role">Student</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 p-4 space-y-1" id="user-nav">
+                <a href="#" data-tab="browse" onclick="switchTab('browse', this); return false;" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-lg font-medium transition-colors active-tab bg-indigo-50 text-indigo-600">
+                    <i class="fa-solid fa-compass w-5"></i> Browse
+                </a>
+                <a href="#" data-tab="my-items" onclick="switchTab('my-items', this); return false;" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-lg font-medium transition-colors">
+                    <i class="fa-solid fa-box-open w-5"></i> My Items
+                    <span id="my-items-badge" class="ml-auto bg-indigo-600 text-white text-xs px-2 py-0.5 rounded-full hidden">0</span>
+                </a>
+                <a href="#" data-tab="history" onclick="switchTab('history', this); return false;" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-lg font-medium transition-colors">
+                    <i class="fa-solid fa-clock-rotate-left w-5"></i> History
+                </a>
+                <a href="#" data-tab="profile" onclick="switchTab('profile', this); return false;" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 rounded-lg font-medium transition-colors">
+                    <i class="fa-solid fa-user w-5"></i> Profile
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-100">
+                <button onclick="logout(); return false;" class="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg font-medium w-full transition-colors">
+                    <i class="fa-solid fa-right-from-bracket w-5"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="flex-1 flex flex-col h-full bg-slate-50 overflow-hidden">
+            <!-- Mobile Header -->
+            <header class="md:hidden bg-white border-b border-slate-200 p-4 flex justify-between items-center">
+                <span class="font-bold text-indigo-600">DEMS</span>
+                <div class="flex items-center gap-3">
+                    <!-- Notification Icon Mobile -->
+                    <button onclick="showToast('Notifications coming soon!')" class="relative p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all" aria-label="Notifications">
+                        <i class="fa-solid fa-bell text-lg"></i>
+                        <span id="notification-badge-mobile" class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border-2 border-white hidden">3</span>
+                    </button>
+                    <button onclick="logout(); return false;" class="text-sm text-red-600">Logout</button>
+                </div>
+            </header>
+
+            <!-- Desktop Header with Notification -->
+            <header class="hidden md:flex bg-white border-b border-slate-200 px-6 py-3 justify-between items-center shadow-sm">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-lg font-semibold text-slate-800" id="page-title">Browse Resources</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <!-- Notification Icon Desktop -->
+                    <button onclick="showToast('Notifications coming soon!')" class="relative p-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all" aria-label="Notifications">
+                        <i class="fa-solid fa-bell text-xl"></i>
+                        <span id="notification-badge-desktop" class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center border-2 border-white hidden">3</span>
+                    </button>
+                    <div class="h-6 w-px bg-slate-200"></div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm text-slate-600 hidden lg:block" id="header-user-name">John Doe</span>
+                        <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-sm font-bold overflow-hidden">
+                            <span id="header-avatar-text">JD</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Scroll Area -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8">
+                
+                <!-- BROWSE TAB -->
+                <div id="dash-browse" class="dashboard-tab fade-in">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800">Browse Resources</h2>
+                            <p class="text-slate-500" id="available-items-text">Available items for borrowing</p>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="search-items" placeholder="Search items..." onkeyup="searchItems()" class="pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 w-64">
+                            <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="items-grid">
+                        <!-- Items populated by JS -->
+                    </div>
+                </div>
+
+                <!-- MY ITEMS TAB -->
+                <div id="dash-my-items" class="dashboard-tab hidden fade-in">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">My Active Loans</h2>
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                <tr>
+                                    <th class="p-4 font-medium">Item</th>
+                                    <th class="p-4 font-medium">Borrowed Date</th>
+                                    <th class="p-4 font-medium">Due Date</th>
+                                    <th class="p-4 font-medium">Status</th>
+                                    <th class="p-4 font-medium text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100" id="active-loans-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                        <div id="no-loans-msg" class="p-8 text-center text-slate-500">
+                            <i class="fa-solid fa-box-open text-4xl mb-3 text-slate-300"></i>
+                            <p>You have no active loans.</p>
+                            <button onclick="switchTab('browse', document.querySelector('[data-tab=browse]'))" class="mt-4 text-indigo-600 font-medium hover:underline">Browse items to borrow</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HISTORY TAB -->
+                <div id="dash-history" class="dashboard-tab hidden fade-in">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Transaction History</h2>
+                    <div class="space-y-4" id="history-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- PROFILE TAB -->
+                <div id="dash-profile" class="dashboard-tab hidden fade-in">
+                    <div class="max-w-4xl mx-auto">
+                        <!-- Profile Header Card -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                            <div class="h-32 bg-gradient-to-r from-indigo-600 to-purple-600 relative profile-header-gradient">
+                                <button onclick="changeCoverPhoto()" class="absolute bottom-4 right-4 bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-lg text-sm backdrop-blur-sm transition-all flex items-center gap-2 border border-white/20">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>Change Cover</span>
+                                </button>
+                            </div>
+                            <div class="px-8 pb-8 relative">
+                                <div class="absolute -top-16 left-8">
+                                    <div class="relative group">
+                                        <div class="w-32 h-32 rounded-full bg-white p-1 shadow-lg profile-avatar-large overflow-hidden">
+                                            <img id="profile-avatar-img" src="" alt="Profile" class="w-full h-full rounded-full object-cover hidden">
+                                            <div id="profile-avatar-text" class="w-full h-full rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-4xl font-bold">
+                                                JD
+                                            </div>
+                                        </div>
+                                        <button onclick="triggerAvatarUpload()" class="absolute bottom-0 right-0 w-10 h-10 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full flex items-center justify-center shadow-lg border-4 border-white transition-all transform hover:scale-110 z-10">
+                                            <i class="fa-solid fa-camera"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="pt-20 flex justify-between items-start">
+                                    <div>
+                                        <h2 class="text-2xl font-bold text-slate-800" id="profile-name">John Doe</h2>
+                                        <p class="text-slate-500" id="profile-role">Student</p>
+                                    </div>
+                                    <button onclick="openEditProfileModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2">
+                                        <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profile Information Grid -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Personal Information Card -->
+                            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                    <i class="fa-solid fa-id-card text-indigo-600"></i>
+                                    Personal Information
+                                </h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center py-3 border-b border-slate-100">
+                                        <span class="text-slate-500">Full Name</span>
+                                        <span class="font-medium text-slate-800" id="profile-fullname">John Doe</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-3 border-b border-slate-100">
+                                        <span class="text-slate-500">Email</span>
+                                        <span class="font-medium text-slate-800" id="profile-email">john.doe@school.edu</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-3 border-b border-slate-100">
+                                        <span class="text-slate-500">Role</span>
+                                        <span class="font-medium text-slate-800" id="profile-role-display">Student</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-3">
+                                        <span class="text-slate-500">Member Since</span>
+                                        <span class="font-medium text-slate-800" id="profile-joined">January 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Borrowing Statistics Card -->
+                            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-pie text-indigo-600"></i>
+                                    Borrowing Statistics
+                                </h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-indigo-50 rounded-lg p-4 text-center stat-card cursor-pointer">
+                                        <div class="text-3xl font-bold text-indigo-600" id="stat-active-loans">0</div>
+                                        <div class="text-sm text-slate-600 mt-1">Active Loans</div>
+                                    </div>
+                                    <div class="bg-green-50 rounded-lg p-4 text-center stat-card cursor-pointer">
+                                        <div class="text-3xl font-bold text-green-600" id="stat-total-borrowed">0</div>
+                                        <div class="text-sm text-slate-600 mt-1">Total Borrowed</div>
+                                    </div>
+                                    <div class="bg-amber-50 rounded-lg p-4 text-center stat-card cursor-pointer">
+                                        <div class="text-3xl font-bold text-amber-600" id="stat-on-time">0</div>
+                                        <div class="text-sm text-slate-600 mt-1">On-Time Returns</div>
+                                    </div>
+                                    <div class="bg-purple-50 rounded-lg p-4 text-center stat-card cursor-pointer">
+                                        <div class="text-3xl font-bold text-purple-600" id="stat-current-hold">0</div>
+                                        <div class="text-sm text-slate-600 mt-1">Items on Hold</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>
+                                Recent Activity
+                            </h3>
+                            <div id="profile-recent-activity" class="space-y-3">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALS -->
+    
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('login-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden slide-in">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-slate-800">Welcome to DEMS</h2>
+                        <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    
+                    <form onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                            <input type="email" id="login-email" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="student@school.edu">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                            <input type="password" id="login-password" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="••••••••">
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+                                <input type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500"> Remember me
+                            </label>
+                            <a href="#" class="text-indigo-600 hover:underline">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">Sign In</button>
+                    </form>
+
+                    <div class="mt-6 text-center text-sm text-slate-500">
+                        Don't have an account? <button onclick="switchModal('login-modal', 'register-modal')" class="text-indigo-600 font-semibold hover:underline">Register here</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('register-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden slide-in">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-slate-800">Create DEMS Account</h2>
+                        <button onclick="closeModal('register-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    
+                    <form onsubmit="handleRegister(event)" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">First Name</label>
+                                <input type="text" id="reg-firstname" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Last Name</label>
+                                <input type="text" id="reg-lastname" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">School Email</label>
+                            <input type="email" id="reg-email" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Role</label>
+                            <select id="reg-role" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                                <option>Student</option>
+                                <option>Teacher</option>
+                                <option>School Staff</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                            <input type="password" id="reg-password" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">Create Account</button>
+                    </form>
+
+                    <div class="mt-6 text-center text-sm text-slate-500">
+                        Already have an account? <button onclick="switchModal('register-modal', 'login-modal')" class="text-indigo-600 font-semibold hover:underline">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div id="item-detail-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('item-detail-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden slide-in" id="item-detail-content">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('edit-profile-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden slide-in">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-slate-800">Edit Profile</h2>
+                        <button onclick="closeModal('edit-profile-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+
+                    <form onsubmit="handleProfileUpdate(event)" class="space-y-4">
+                        <!-- Avatar Upload Section -->
+                        <div class="flex justify-center mb-6">
+                            <div class="relative">
+                                <div class="w-24 h-24 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-3xl font-bold overflow-hidden border-4 border-indigo-50" id="edit-profile-avatar">
+                                    <img id="edit-profile-avatar-img" src="" alt="" class="w-full h-full object-cover hidden">
+                                    <span id="edit-profile-avatar-text">JD</span>
+                                </div>
+                                <!-- Camera button (bottom right) -->
+                                <button type="button" onclick="triggerAvatarUpload()" class="absolute -bottom-1 -right-1 w-9 h-9 bg-indigo-600 rounded-full flex items-center justify-center text-white hover:bg-indigo-700 transition-colors shadow-lg border-3 border-white z-20">
+                                    <i class="fa-solid fa-camera text-sm"></i>
+                                </button>
+                                <!-- Delete button (bottom left) - initially hidden -->
+                                <button type="button" id="remove-avatar-btn" onclick="removeAvatar(event)" class="absolute -bottom-1 -left-1 w-9 h-9 bg-rose-500 rounded-full flex items-center justify-center text-white hover:bg-rose-600 transition-colors shadow-lg border-3 border-white z-20 hidden">
+                                    <i class="fa-solid fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">First Name</label>
+                                <input type="text" id="edit-firstname" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Last Name</label>
+                                <input type="text" id="edit-lastname" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                            <input type="email" id="edit-email" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-slate-50" readonly>
+                            <p class="text-xs text-slate-500 mt-1">Email cannot be changed</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Role</label>
+                            <input type="text" id="edit-role" class="w-full px-4 py-2 border border-slate-300 rounded-lg bg-slate-50 text-slate-500" readonly>
+                            <p class="text-xs text-slate-500 mt-1">Contact admin to change role</p>
+                        </div>
+                        <div class="pt-4 flex gap-3">
+                            <button type="button" onclick="closeModal('edit-profile-modal')" class="flex-1 bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition-all">
+                                Cancel
+                            </button>
+                            <button type="submit" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toast-message">Operation successful</span>
+    </div>
+
+    <!-- Borrow Request Modal -->
+    <div id="borrow-request-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('borrow-request-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden slide-in">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-slate-800">Borrow Request</h2>
+                        <button onclick="closeModal('borrow-request-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    
+                    <div class="mb-6 p-4 bg-indigo-50 rounded-lg border border-indigo-100">
+                        <div class="flex items-center gap-3">
+                            <img id="borrow-item-image" src="" alt="" class="w-16 h-16 object-cover rounded-lg">
+                            <div>
+                                <h3 class="font-bold text-slate-800" id="borrow-item-name">Item Name</h3>
+                                <p class="text-sm text-slate-500" id="borrow-item-category">Category</p>
+                                <p class="text-xs text-indigo-600 mt-1">Available: <span id="borrow-item-available">0</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleBorrowRequest(event)" class="space-y-4">
+                        <input type="hidden" id="borrow-item-id" name="itemId">
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Borrow Date <span class="text-red-500">*</span></label>
+                            <input type="date" id="borrow-date" name="borrowDate" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                            <p class="text-xs text-slate-500 mt-1">When do you want to pick up the item?</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Return Date <span class="text-red-500">*</span></label>
+                            <input type="date" id="borrow-return-date" name="returnDate" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                            <p class="text-xs text-slate-500 mt-1">Maximum loan period applies</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Quantity <span class="text-red-500">*</span></label>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="adjustQuantity(-1)" class="w-10 h-10 bg-slate-200 hover:bg-slate-300 rounded-lg flex items-center justify-center text-slate-700 font-bold transition-colors">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <input type="number" id="borrow-quantity" name="quantity" value="1" min="1" max="10" required class="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-center font-semibold">
+                                <button type="button" onclick="adjustQuantity(1)" class="w-10 h-10 bg-slate-200 hover:bg-slate-300 rounded-lg flex items-center justify-center text-slate-700 font-bold transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Reason for Borrowing <span class="text-red-500">*</span></label>
+                            <textarea id="borrow-reason" name="reason" required rows="3" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none" placeholder="Please explain why you need this equipment..."></textarea>
+                        </div>
+
+                        <div class="pt-4 flex gap-3">
+                            <button type="button" onclick="closeModal('borrow-request-modal')" class="flex-1 bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition-all">
+                                Cancel
+                            </button>
+                            <button type="submit" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">
+                                Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Return Equipment Modal -->
+    <div id="return-equipment-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal('return-equipment-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden slide-in">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-slate-800">Return Equipment</h2>
+                        <button onclick="closeModal('return-equipment-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    
+                    <div class="mb-6 p-4 bg-amber-50 rounded-lg border border-amber-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-2xl">
+                                <i class="fa-solid fa-box-open"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800" id="return-item-name">Item Name</h3>
+                                <p class="text-sm text-slate-500" id="return-loan-details">Borrowed on: --</p>
+                                <p class="text-xs text-amber-600 mt-1">Quantity: <span id="return-quantity">1</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleReturnEquipment(event)" class="space-y-4">
+                        <input type="hidden" id="return-loan-id" name="loanId">
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Return Date <span class="text-red-500">*</span></label>
+                            <input type="date" id="return-date" name="returnDate" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                            <p class="text-xs text-slate-500 mt-1">Date when you're returning the item</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Equipment Condition <span class="text-red-500">*</span></label>
+                            <select id="return-condition" name="condition" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white">
+                                <option value="">Select condition...</option>
+                                <option value="Excellent">Excellent - Like new</option>
+                                <option value="Good">Good - Minor wear</option>
+                                <option value="Fair">Fair - Visible wear but functional</option>
+                                <option value="Poor">Poor - Damaged but usable</option>
+                                <option value="Damaged">Damaged - Needs repair</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Equipment Photo <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <input type="file" id="return-photo-input" name="photo" accept="image/*" required class="hidden" onchange="previewReturnPhoto(event)">
+                                <label for="return-photo-input" id="return-photo-label" class="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-slate-300 rounded-lg cursor-pointer hover:border-indigo-500 hover:bg-indigo-50 transition-all group">
+                                    <div id="return-photo-placeholder" class="flex flex-col items-center justify-center">
+                                        <i class="fa-solid fa-camera text-3xl text-slate-400 mb-2 group-hover:text-indigo-500 transition-colors"></i>
+                                        <p class="text-sm text-slate-500"><span class="font-semibold text-indigo-600">Click to upload</span> photo</p>
+                                        <p class="text-xs text-slate-400 mt-1">Required: Show the equipment condition</p>
+                                    </div>
+                                    <img id="return-photo-preview" class="absolute inset-0 w-full h-full object-cover rounded-lg hidden" />
+                                    <button type="button" id="remove-return-photo-btn" onclick="removeReturnPhoto(event)" class="absolute top-2 right-2 w-8 h-8 bg-rose-500 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-xs hidden z-10 shadow-lg">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Additional Notes</label>
+                            <textarea id="return-notes" name="notes" rows="2" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all resize-none" placeholder="Any issues or comments about the equipment..."></textarea>
+                        </div>
+
+                        <div class="pt-4 flex gap-3">
+                            <button type="button" onclick="closeModal('return-equipment-modal')" class="flex-1 bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition-all">
+                                Cancel
+                            </button>
+                            <button type="submit" class="flex-1 bg-emerald-600 text-white py-2.5 rounded-lg font-semibold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200">
+                                <i class="fa-solid fa-check mr-2"></i>Confirm Return
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for avatar upload -->
+    <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="previewAvatar(event)">
+
+    <!-- Avatar Cropper Modal -->
+    <div id="avatar-cropper-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm" onclick="closeAvatarCropper()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-slate-800">Crop Profile Picture</h3>
+                    <button onclick="closeAvatarCropper()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="relative w-full h-80 bg-slate-100 rounded-lg overflow-hidden mb-4" id="cropper-container">
+                        <img id="cropper-image" class="max-w-full max-h-full mx-auto" />
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="closeAvatarCropper()" class="flex-1 bg-slate-200 text-slate-700 py-2.5 rounded-lg font-semibold hover:bg-slate-300 transition-all">
+                            Cancel
+                        </button>
+                        <button onclick="applyCroppedAvatar()" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">
+                            <i class="fa-solid fa-crop mr-2"></i>Apply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load shared data store first, then end-user.js -->
+    <script src="../shared/data-store.js"></script>
+    <script src="end-user.js"></script>
+</body>
+</html>
